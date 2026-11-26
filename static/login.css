@@ -1,0 +1,113 @@
+:root {
+    --slate: #2e3440;
+    --orange: #e8722c;
+    --orange-dark: #cf5f1d;
+    --steel: #9aa5b1;
+    --page: #f3f5f7;
+    --line: #e1e5ea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: var(--page);
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-container {
+    background: #fff;
+    padding: 34px 40px;
+    border-radius: 12px;
+    border-top: 4px solid var(--orange);
+    box-shadow: 0 6px 24px rgba(46, 52, 64, 0.12);
+    width: 320px;
+    text-align: center;
+}
+
+.auth-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.auth-brand .brand-mark { width: 40px; height: 40px; }
+
+.auth-brand .brand-name {
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 20px;
+    color: var(--slate);
+}
+
+.auth-brand .brand-sub {
+    font-size: 12px;
+    color: var(--steel);
+    letter-spacing: 0.5px;
+}
+
+h2 {
+    margin: 0 0 18px;
+    color: var(--slate);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+input, select {
+    padding: 12px;
+    font-size: 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+button {
+    padding: 12px;
+    background-color: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+button:hover { background-color: var(--orange-dark); }
+
+.auth-switch {
+    margin: 18px 0 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.auth-switch a {
+    color: var(--orange);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-tagline {
+    margin-top: 22px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--steel);
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up · AI-Assist</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='login.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='toast.css') }}"
+    />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-brand">
+        <svg
+          class="brand-mark"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#e8722c"
+          stroke-width="2"
+          stroke-linejoin="round"
+        >
+          <path d="M12 2.5 L20 7 V17 L12 21.5 L4 17 V7 Z" />
+          <circle cx="12" cy="12" r="3.2" />
+        </svg>
+        <span class="brand-name">AI-Assist</span>
+        <span class="brand-sub">New Staff Account</span>
+      </div>
+
+      <h2>Register new account</h2>
+      <form action="{{ url_for('register') }}" method="POST">
+        <input
+          type="text"
+          name="username"
+          placeholder="Choose Username"
+          required
+        />
+        <input
+          type="password"
+          name="password"
+          placeholder="Choose Password"
+          required
+        />
+        <select name="role" required>
+          <option value="" disabled selected>Select your role</option>
+          {% for role in roles %}
+          <option value="{{ role }}">{{ role }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Sign Up</button>
+      </form>
+      <p class="auth-switch">
+        Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+      </p>
+      <p class="auth-tagline">Built to spec. Engineered to last.</p>
+    </div>
+    <script src="{{ url_for('static', filename='toast.js') }}"></script>
+  </body>
+</html>

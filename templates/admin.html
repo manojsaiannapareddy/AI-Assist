@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Access Matrix · AI-Assist Admin</title>
+    <style>
+      body {
+        margin: 0;
+        background: #1b1f27;
+        color: #e5e9f0;
+        font-family: system-ui, sans-serif;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+      h1 {
+        font-size: 1.4rem;
+        margin: 0 0 4px;
+      }
+      .sub {
+        color: #9aa5b1;
+        font-size: 0.85rem;
+        margin: 0 0 24px;
+      }
+      .bar {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      a {
+        color: #e8722c;
+        text-decoration: none;
+        font-size: 0.85rem;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.82rem;
+      }
+      th,
+      td {
+        border: 1px solid #2e3440;
+        padding: 8px 10px;
+        text-align: center;
+      }
+      th.role,
+      td.role {
+        text-align: left;
+        white-space: nowrap;
+      }
+      thead th {
+        background: #2e3440;
+        position: sticky;
+        top: 0;
+        font-weight: 600;
+      }
+      thead th small {
+        display: block;
+        font-weight: 400;
+        color: #9aa5b1;
+        font-size: 0.7rem;
+      }
+      tbody tr:hover {
+        background: #232833;
+      }
+      td.lvl {
+        color: #9aa5b1;
+      }
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: #e8722c;
+        cursor: pointer;
+      }
+      button {
+        background: #e8722c;
+        color: #fff;
+        border: 0;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #d0631f;
+      }
+      .saved {
+        background: #2d4a35;
+        border: 1px solid #3f6b4c;
+        padding: 10px 14px;
+        border-radius: 6px;
+        margin-bottom: 18px;
+        font-size: 0.85rem;
+      }
+      .actions {
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="bar">
+        <a href="{{ url_for('chat') }}">← Back to chat</a>
+        {% if can_view_dashboard %}<a href="{{ url_for('dashboard') }}"
+          >Dashboard</a
+        >{% endif %}
+      </div>
+
+      <h1>Role × Chatbot Access Matrix</h1>
+      <p class="sub">
+        Tick a box to grant that role access to that chatbot. Unticking removes
+        it immediately for every user holding that role.
+      </p>
+
+      {% if request.args.get('saved') %}
+      <div class="saved">Access matrix saved.</div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('admin_save') }}">
+        <table>
+          <thead>
+            <tr>
+              <th class="role">Role</th>
+              <th>Level</th>
+              {% for bot in chatbots %}
+              <th>{{ bot.name }}<small>{{ bot.description }}</small></th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for role in roles %}
+            <tr>
+              <td class="role">
+                {{ role.role_name }} {% if role.is_admin %}<strong
+                  style="color: #e8722c"
+                  >★</strong
+                >{% endif %}
+              </td>
+              <td class="lvl">{{ role.clearance_level }}</td>
+              {% for bot in chatbots %}
+              <td>
+                <input
+                  type="checkbox"
+                  name="cell"
+                  value="{{ role.role_name }}|{{ bot.bot_key }}"
+                  {%
+                  if
+                  bot.bot_key
+                  in
+                  matrix.get(role.role_name,
+                  [])
+                  %}checked{%
+                  endif
+                  %}
+                />
+              </td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="actions"><button type="submit">Save matrix</button></div>
+      </form>
+    </div>
+  </body>
+</html>

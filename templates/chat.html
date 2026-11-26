@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-Assist</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='toast.css') }}"
+    />
+  </head>
+  <body>
+    <div class="app-layout">
+      <div class="sidebar">
+        <div class="brand">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#e8722c"
+            stroke-width="2"
+            stroke-linejoin="round"
+          >
+            <path d="M12 2.5 L20 7 V17 L12 21.5 L4 17 V7 Z" />
+            <circle cx="12" cy="12" r="3.2" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">AI-Assist</span>
+            <span class="brand-sub">Factory Operations</span>
+          </div>
+        </div>
+
+        <label class="bot-picker-label" for="bot-picker"
+          >Choose assistant</label
+        >
+        <select id="bot-picker" class="bot-picker"></select>
+        <button id="new-chat-btn" class="sidebar-btn">+ New Chat</button>
+        <div id="session-list" class="session-list"></div>
+        <div class="sidebar-footer">
+          <span class="user-display">👤 {{ current_user.username }}</span>
+          {% if can_view_dashboard %}
+          <a href="{{ url_for('dashboard') }}" class="logout-link">Dashboard</a>
+          {% endif %} {% if is_admin_user %}
+          <a href="{{ url_for('admin_portal') }}" class="logout-link">Admin</a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+        </div>
+      </div>
+
+      <div class="chat-main">
+        <div class="header">
+          <div class="header-titles">
+            <h1 id="chat-title">AI-Assist</h1>
+            <span class="header-sub" id="header-sub"
+              >Inventory &amp; stores assistant</span
+            >
+          </div>
+        </div>
+
+        <div id="chat-box">
+          <div class="ai-message">
+            Hi, I'm AI-Assist. Ask me about part stock, quantities, or
+            storage locations. Start or select a chat session to begin.
+          </div>
+        </div>
+
+        <div class="input-area">
+          <input
+            type="text"
+            id="prompt"
+            placeholder="Ask about a part, stock level, or location…"
+            disabled
+          />
+          <button id="send-btn" disabled>Send</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='toast.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
